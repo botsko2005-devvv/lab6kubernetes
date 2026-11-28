@@ -1,16 +1,25 @@
+# Версія API Kubernetes для ресурсу Ingress
 apiVersion: networking.k8s.io/v1
+# Тип об'єкта Kubernetes, який створюється
 kind: Ingress
 metadata:
+  # Унікальне ім'я об'єкта Ingress у кластері
   name: flask-ingress
 spec:
+  # Список правил маршрутизації вхідного трафіку
   rules:
-  - host: flask.local
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: flask-app
-            port:
-              number: 5000
+    # Доменне ім'я (заголовок Host), на яке реагуватиме правило
+    - host: flask.local
+      http:
+        paths:
+          # Перехоплюємо всі запити, що починаються з кореневого шляху '/'
+          - path: /
+            pathType: Prefix
+            # Вказуємо, куди саме перенаправляти трафік
+            backend:
+              service:
+                # Ім'я внутрішнього Service, який веде до подів Flask
+                name: flask-app
+                port:
+                  # Порт сервісу, на якому працює застосунок
+                  number: 5000
